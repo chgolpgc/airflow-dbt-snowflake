@@ -1,6 +1,6 @@
-select
-    order_key,
-    sum(extended_price) as gross_item_sales_amount,
-    sum(item_discounted_amount) as item_discount_sales_amount
-from {{ ref('int_order_items') }}
-group by order_key
+SELECT
+    order_key
+    , SUM(extended_price) AS gross_item_sales_amount
+    , SUM(item_discounted_amount) AS item_discount_sales_amount
+FROM {{ ref('int_order_items') }}
+GROUP BY order_key

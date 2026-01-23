@@ -1,24 +1,22 @@
-with cte_line_items as (
-    select
+WITH cte_line_items AS (
+    SELECT
         {{
             dbt_utils.generate_surrogate_key([
                 'l_orderkey',
                 'l_linenumber'
             ])
-        }} as order_item_key,
-        l_orderkey as order_key,
-        l_partkey as part_key,
-        l_linenumber as line_number,
-        l_quantity as quantity,
-        l_extendedprice as extended_price,
-        l_discount as discount_percentage,
-        l_tax as tax_rate
-    from 
-        {{ source('tpch','lineitem')}}
+        }} AS order_item_key
+        , l_orderkey AS order_key
+        , l_partkey AS part_key
+        , l_linenumber AS line_number
+        , l_quantity AS quantity
+        , l_extendedprice AS extended_price
+        , l_discount AS discount_percentage
+        , l_tax AS tax_rate
+    FROM
+        {{ source('tpch', 'lineitem') }}
 )
 
-
-select 
-    * 
-from 
+SELECT *
+FROM
     cte_line_items
