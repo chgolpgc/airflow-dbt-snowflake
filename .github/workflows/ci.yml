@@ -52,6 +52,7 @@ jobs:
 
   dbt-ci:
     runs-on: ubuntu-latest
+    environment: dev
     env:
       DBT_SNOWFLAKE_ACCOUNT: ${{ secrets.DBT_SNOWFLAKE_ACCOUNT }}
       DBT_SNOWFLAKE_USER: ${{ secrets.DBT_SNOWFLAKE_USER }}
