@@ -2,3 +2,4 @@ dbt_venv/
 logs/
 target/
 dbt_packages/   
+.env

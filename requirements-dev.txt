@@ -1,0 +1,7 @@
+sqlfluff
+sqlfluff-templater-dbt
+ruff
+pytest
+apache-airflow
+astronomer-cosmos
+dbt-snowflake

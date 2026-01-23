@@ -4,12 +4,16 @@ from datetime import datetime
 from cosmos import DbtDag, ProjectConfig, ProfileConfig, ExecutionConfig
 from cosmos.profiles import SnowflakeUserPasswordProfileMapping
 
+target_env = os.getenv("DBT_TARGET", "dev")
+db_env = os.getenv("DBT_DATABASE", "dbt_db")
+schema_env = os.getenv("DBT_SCHEMA", "dbt_schema")
+
 profile_config = ProfileConfig(
     profile_name="dbt_src",
-    target_name="dev",
+    target_name=target_env,
     profile_mapping=SnowflakeUserPasswordProfileMapping(
         conn_id="snowflake_conn", 
-        profile_args={"database": "dbt_db", "schema": "dbt_schema"},
+        profile_args={"database": db_env, "schema": schema_env},
     )
 )
 
